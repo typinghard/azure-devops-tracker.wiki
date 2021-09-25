@@ -1,1 +1,2 @@
-Welcome to the azure-devops-tracker wiki!
+- [English Wiki](https://github.com/typinghard/azure-devops-tracker/wiki/English) 🇺🇸
+- [Wiki em Português](https://github.com/typinghard/azure-devops-tracker/wiki/Português) 🇧🇷
