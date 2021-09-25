@@ -8,3 +8,5 @@ Como instalar e configurar o NuGet
 Como Configurar o DevOps
 
 ## Exemplos
+
+## Melhorias em andamento
