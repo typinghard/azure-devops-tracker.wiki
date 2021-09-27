@@ -1,5 +1,5 @@
 # Requisitos 
-- SQL Server
+- SQL Server 
 - Aplicação .Net Core 3.1+
 - Conta no Azure DevOps
 
