@@ -7,7 +7,7 @@
 
 ### Instalação do pacote
 ```c#
-PM > Install-Package AzureDevOpsTracker -Version 1.0.0
+PM > Install-Package AzureDevOpsTracker -Version 1.0.1
 ```
 
 ### Passo 1 - Configuração do Startup.cs
