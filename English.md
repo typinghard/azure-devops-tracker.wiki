@@ -71,7 +71,7 @@ The same steps has to be done to “WorkItem Updated”.
 
 That’s it! Now all changes made to WorkItems will be automatically saved in the database!! 🎉😍
 
-# Exemplos
+# Examples
 ### Time by State in a Sprint:
 ```sql 
 select 
