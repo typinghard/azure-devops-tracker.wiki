@@ -104,6 +104,17 @@ and t.State = 'Active'
 order by t.TotalWorkedTime desc
 ```
 
+### Live Demo
+We have a DataBase with a public user to help you test the Azure DevOps Tracker in fully working!
+
+- Server: tcp:sql-azure-devops-tracker.database.windows.net,1433
+- Database: sqldb-azure-devops-tracker
+- User: public_user
+- Password: @Adt123456_
+
+Azure DevOps project link that is connected to this database:
+[Azure Devops - TypingHard](https://dev.azure.com/TypingHard/Typing%20Hard%20Project)
+
 ## Work in Progress
 [![Board Status](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/_apis/work/boardbadge/2a7b96e9-0246-4ad4-a632-927f4f6c0ca0?columnOptions=1)](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/_boards/board/t/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/Microsoft.RequirementCategory/)
 
