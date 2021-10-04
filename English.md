@@ -71,6 +71,40 @@ The same steps has to be done to “WorkItem Updated”.
 
 That’s it! Now all changes made to WorkItems will be automatically saved in the database!! 🎉😍
 
+# Exemplos
+### Time by State in a Sprint:
+```sql 
+select 
+	t.State, 
+	dbo.ToTime(AVG(t.TotalWorkedTime)) as AvgTime,
+	dbo.ToTime(MAX(t.TotalWorkedTime)) as MaxTime,
+	dbo.ToTime(MIN(t.TotalWorkedTime)) as MinorTime,
+	dbo.ToTime(SUM(t.TotalWorkedTime)) as SumTime,
+	AVG(t.TotalWorkedTime / 60 / 60) as AvgInHours
+from WorkItems w
+join TimeByStates t on t.WorkItemId = w.Id
+where 1=1 
+and w.IterationPath = 'Sprint 12'
+and w.Type IN ('Bug', 'Task')
+group by t.State
+```
+### Longest Tasks and Bugs by time at Active State in a Sprint:
+```sql
+select 
+	w.Id, 
+	w.Title,
+	dbo.ToTime(t.TotalWorkedTime) as TotalWorkedTime, 
+	w.AssignedTo,
+	t.TotalWorkedTime
+from WorkItems w
+join TimeByStates t on t.WorkItemId = w.Id
+where w.IterationPath = 'Sprint 12'
+and w.Type IN ('Bug', 'Task')
+and t.TotalWorkedTime > 60
+and t.State = 'Active'
+order by t.TotalWorkedTime desc
+```
+
 ## Work in Progress
 [![Board Status](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/_apis/work/boardbadge/2a7b96e9-0246-4ad4-a632-927f4f6c0ca0?columnOptions=1)](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/_boards/board/t/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/Microsoft.RequirementCategory/)
 
