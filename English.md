@@ -24,7 +24,6 @@ public void Configure(IApplicationBuilder app, IServiceProvider serviceProvider)
     app.UseAzureDevopsStateTracker(serviceProvider);
 }
 ```
-_For more informations about additional options when configuring the Azure DevOps Tracker in startup go to [Adding services](https://github.com/typinghard/azure-devops-tracker/wiki/Home)._
 
 ### Step 2 - Creating the Controller
 For the Azure DevOps Service Hook Integration, it is necessary that your application has/have two EndPoints to receive a POST HTTP Request with a specific Json. These endpoints will receive Workitems data when it is created or updated.
