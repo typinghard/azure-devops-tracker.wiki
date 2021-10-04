@@ -103,7 +103,15 @@ and t.TotalWorkedTime > 60
 and t.State = 'Active'
 order by t.TotalWorkedTime desc
 ```
+### Live Demo
+Temos um banco de dados com um usuário público para você ver e testar o Azure DevOps Tracker em pleno funcionamento!
+- Servidor: tcp:sql-azure-devops-tracker.database.windows.net,1433
+- Banco: sqldb-azure-devops-tracker
+- Usuário: public_user
+- Senha: @Adt123456_
 
+Link do projeto no Azure DevOps que está conectado nesse banco:
+[Azure Devops - TypingHard](https://dev.azure.com/TypingHard/Typing%20Hard%20Project)
 
 # Melhorias em andamento
 [![Board Status](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/_apis/work/boardbadge/2a7b96e9-0246-4ad4-a632-927f4f6c0ca0?columnOptions=1)](https://dev.azure.com/TypingHard/d4c93848-a1a0-443d-acf6-db9e9db5d3d0/_boards/board/t/c4b92646-72a0-4fde-8ed9-0fcf56a75a96/Microsoft.RequirementCategory/)
