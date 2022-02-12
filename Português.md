@@ -16,14 +16,17 @@ Depois da instalação, atualize seu arquivo de **Startup.cs** [OWIN](https://do
 ```c#
 public void ConfigureServices(IServiceCollection services)
 {
-    services.AddAzureDevopsStateTracker(new AzureDevopsStateTracker.Data.DataBaseConfig("[CONNECTION_STRING]"));
+    services.AddAzureDevopsStateTracker(new AzureDevopsStateTracker.Data.DataBaseConfig("[CONNECTION_STRING]"),
+                                        new MessageConfig(EMessengers.MICROSOFT_TEAMS, "[URL_TEAMS]"));
 }
 
 public void Configure(IApplicationBuilder app, IServiceProvider serviceProvider)
 {
     app.UseAzureDevopsStateTracker(serviceProvider);
 }
+
 ```
+No exemplo acima o Microsoft Teams será usado para lançar o ChangeLog.
 
 ## Passo 2 - Criando a Controller
 Para a integração com o Service Hook do Azure DevOps, é necessário que existam dois EndPoints que recebam uma requisição **POST** com as Json específicas. Essas requisições receberão dados de Workitems criados e Workitems atualizados.
@@ -32,11 +35,14 @@ Para a integração com o Service Hook do Azure DevOps, é necessário que exist
 public class ExampleController : Controller
 {
     private readonly IAzureDevopsTrackerService _azureDevopsTrackerService;
+    private readonly IChangeLogService _changeLogService;
 
     public ExampleController(
-        IAzureDevopsTrackerService azureDevopsTrackerService)
+        IAzureDevopsTrackerService azureDevopsTrackerService, 
+        IChangeLogService changeLogService)
     {
         _azureDevopsTrackerService = azureDevopsTrackerService;
+        _changeLogService = changeLogService;
     }
 
     [HttpPost("workitem-updated")]
@@ -51,6 +57,37 @@ public class ExampleController : Controller
     {
         await _azureDevopsTrackerService.Create(createWorkItemDTO);
         return Ok();
+    }
+
+    [AllowAnonymous]
+    [HttpGet("release-changelog")]
+    public IActionResult ReleaseChangelog()
+    {
+        var changeLog = _changeLogService.Release();
+        if (changeLog is null) return new OkObjectResult("There's no WorkItems waiting for a ChangeLog");
+           var message = _changeLogService.SendToMessengers(changeLog);
+        return new OkObjectResult(message);
+    }
+
+    [AllowAnonymous]
+    [HttpGet("count-items-for-release")]
+    public IActionResult CountItemsForRelease()
+    {
+       try
+       {
+            var count = _changeLogService.CountItemsForRelease();
+            var returnText = new StringBuilder();
+            if (count == 0 || count == 1)
+                returnText.Append($"{count} Item");
+            else
+                returnText.Append($"{count} Items");
+
+            return new OkObjectResult(new { data = returnText.ToString() });
+        }
+        catch (Exception ex)
+        {
+            return new OkObjectResult(new { data = ex.Message });
+        }
     }
 }
 ```
