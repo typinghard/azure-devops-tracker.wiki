@@ -105,6 +105,11 @@ _Para mais informações sobre a utilização com **Azure Function**, consulte n
 
 Os mesmos passos devem ser realizados para o WorkItem Updated
 
+#Configurado o ChangeLog
+Acessando as configurações do Processo no Azure DevOps é possível editar os campos de um WorkItem.
+Para o funcionamento do ChangeLog, é necessário que um campo chamado exatamente de "ChangeLog Description" seja criado.
+![Passo5](https://drive.google.com/uc?export=view&id=1oD_Pzp3OFoSfAIYvLArDLooCEJGp2Vtj)
+
 Pronto, agora todas as mudanças feitas nos WorkItems já serão salvas automaticamente no banco de dados!! 🎉😍 
 
 # Exemplos
