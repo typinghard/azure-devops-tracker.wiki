@@ -112,11 +112,16 @@ Para o funcionamento do ChangeLog, é necessário que um campo chamado exatament
 
 Quando um WorkItem muda para o status _Closed_ e possui algum texto no campo _ChangeLog Description_ então ele ficará aguardando por um ChangeLog.
 É possível saber quantos itens estão aguardando por um ChangeLog através do método `IChangeLogService.CountItemsForRelease()`.
+
 No exemplo do Controller acima, a Action de url `count-items-for-release` tem esse papel.
+
 Para lançar um ChangeLog, o método `IChangeLogService.Release()` deve ser chamado e, caso queira publicá-lo em alguns dos mensageiros que temos suporte, o método `IChangeLogService.SendToMessengers(changeLog)` deve ser chamado.
+
 No exemplo do Controller acima, a Action de url `release-changelog` tem esses papéis.
 
-Para facilitar o uso e a implantação do ChangeLog, recomendamos o site https://shields.io/ para a criação de um botão que informe o número de itens aguardando ChangeLog e ao clicar o ChangeLog seja lançado e publicado.
+Para facilitar o uso e a implantação do ChangeLog, recomendamos o site https://shields.io/ para a criação de um botão que informe o número de itens 
+aguardando ChangeLog e ao clicar o ChangeLog seja lançado e publicado.
+
 Exemplo de implementaçao do botão em questão:
 
 `[![Button](https://img.shields.io/badge/dynamic/json?color=%237bd1d7&style=for-the-badge&label=RELEASE%20CHANGELOG&query=%24.data&url=[URL DA SUA API]/count-items-for-release)]([URL DA SUA API]/release-changelog)`
@@ -127,7 +132,9 @@ O resultado será:
 
 Para o funcionamento do ChangeLog no Microsoft Teams e no Discord é necessário que um Webhook seja criado.
 Para mais informações de como criar um webhook, acesse:
+
 Discord: https://support.discord.com/hc/pt-br/articles/228383668-Usando-Webhooks
+
 Microsoft Teams: https://docs.microsoft.com/pt-br/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook
 
 Exemplo de ChangeLog lançado no Microsoft Teams:
