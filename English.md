@@ -101,7 +101,7 @@ The same steps has to be done to “WorkItem Updated”.
 
 ## Configuring the ChangeLog
 In Azure Devops Process Configuration Page is possible to edit the WorkItem fields.
-To the ChangeLog be functional, it is necessary that one field called exactly by "ChangeLog Description" be created.
+To the ChangeLog be functional, one field called exactly by "ChangeLog Description" needs to be created.
 ![Step5](https://drive.google.com/uc?export=view&id=1oD_Pzp3OFoSfAIYvLArDLooCEJGp2Vtj)
 
 When some WorkItem status change to _Closed_ and there is some text in _ChangeLog Description_ field, this WorkItem will be waiting for a ChangeLog.
@@ -113,16 +113,17 @@ To release a ChangeLog, the method `IChangeLogService.Release()` must be called 
 
 In the Controller example above, the Action `release-changelog` has this responsability.
 
-To make it easier to use ChangeLog, we recomend to use the site https://shields.io/ to create a button that display the number of items waiting for ChangeLog and when we click it the ChangeLog is released and published.
+To make it easier to use ChangeLog, we recomend to use the site https://shields.io/ to create a button that display the number of items waiting for ChangeLog and when click it the ChangeLog is released and published.
 
 Shields.io Button example:
-`[![Button](https://img.shields.io/badge/dynamic/json?color=%237bd1d7&style=for-the-badge&label=RELEASE%20CHANGELOG&query=%24.data&url=[URL DA SUA API]/count-items-for-release)]([URL DA SUA API]/release-changelog)`
+`[![Button](https://img.shields.io/badge/dynamic/json?color=%237bd1d7&style=for-the-badge&label=RELEASE%20CHANGELOG&query=%24.data&url=[YOUR API URL]/count-items-for-release)]([YOUR API URL]/release-changelog)`
 
 The result:
+
 ![image](https://user-images.githubusercontent.com/8580675/153727295-5c9b49f5-bdeb-4376-82ef-b9a52d608b1d.png)
 
-To the correct use of ChangeLog in Microsoft TEams and Discord, a Wbhook needs to be created.
-For more informations about how to create a webhook, access:
+To the correct use of ChangeLog in Microsoft Teams and Discord, a Webhook needs to be created.
+For more informations about how to create a webhook, see:
 
 Discord: https://support.discord.com/hc/en-us/articles/228383668-Usando-Webhooks
 
