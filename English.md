@@ -52,6 +52,37 @@ public class ExampleController : Controller
         await _azureDevopsTrackerService.Create(createWorkItemDTO);
         return Ok();
     }
+
+    [AllowAnonymous]
+    [HttpGet("release-changelog")]
+    public IActionResult ReleaseChangelog()
+    {
+        var changeLog = _changeLogService.Release();
+        if (changeLog is null) return new OkObjectResult("There's no WorkItems waiting for a ChangeLog");
+           var message = _changeLogService.SendToMessengers(changeLog);
+        return new OkObjectResult(message);
+    }
+
+    [AllowAnonymous]
+    [HttpGet("count-items-for-release")]
+    public IActionResult CountItemsForRelease()
+    {
+       try
+       {
+            var count = _changeLogService.CountItemsForRelease();
+            var returnText = new StringBuilder();
+            if (count == 0 || count == 1)
+                returnText.Append($"{count} Item");
+            else
+                returnText.Append($"{count} Items");
+
+            return new OkObjectResult(new { data = returnText.ToString() });
+        }
+        catch (Exception ex)
+        {
+            return new OkObjectResult(new { data = ex.Message });
+        }
+    }
 }
 ```
 _For more informations and an example about the Azure DevOps Tracker in a **Azure Function**, visit our repository [Azure DevOps Function Tracker](https://github.com/typinghard/azure-devops-tracker-function)._
@@ -61,14 +92,46 @@ _For more informations and an example about the Azure DevOps Tracker in a **Azur
 ### Creating the subscription
 ![Step1](https://drive.google.com/uc?export=view&id=1RaNZunGk5eECqJvXeltEPkFckmDLnemG)
 
-### Configurando serviço
+### Configuring the service
 ![Step2](https://drive.google.com/uc?export=view&id=1OXIK9uHuIezhNn_lP1Yc7N7R3C1970__)
 ![Step3](https://drive.google.com/uc?export=view&id=1RlT9fXCiqLZXgqETZvegPYZ3Csy8dLLt)
 ![Step4](https://drive.google.com/uc?export=view&id=1GD-WziU_dL0QCz9paxVCP-UhTnjAhy_t)
 
 The same steps has to be done to “WorkItem Updated”.
 
-That’s it! Now all changes made to WorkItems will be automatically saved in the database!! 🎉😍
+## Configuring the ChangeLog
+In Azure Devops Process Configuration Page is possible to edit the WorkItem fields.
+To the ChangeLog be functional, it is necessary that one field called exactly by "ChangeLog Description" be created.
+![Step5](https://drive.google.com/uc?export=view&id=1oD_Pzp3OFoSfAIYvLArDLooCEJGp2Vtj)
+
+When some WorkItem status change to _Closed_ and there is some text in _ChangeLog Description_ field, this WorkItem will be waiting for a ChangeLog.
+It's possible to know how many items are waiting for a ChangeLog through the method `IChangeLogService.CountItemsForRelease()`.
+
+In the Controller example above, the Action `count-items-for-release` has this responsability.
+
+To release a ChangeLog, the method `IChangeLogService.Release()` must be called and, if you want to publish then in some Messenger we have support, the method `IChangeLogService.SendToMessengers(changeLog)` need to be called.
+
+In the Controller example above, the Action `release-changelog` has this responsability.
+
+To make it easier to use ChangeLog, we recomend to use the site https://shields.io/ to create a button that display the number of items waiting for ChangeLog and when we click it the ChangeLog is released and published.
+
+Shields.io Button example:
+`[![Button](https://img.shields.io/badge/dynamic/json?color=%237bd1d7&style=for-the-badge&label=RELEASE%20CHANGELOG&query=%24.data&url=[URL DA SUA API]/count-items-for-release)]([URL DA SUA API]/release-changelog)`
+
+The result:
+![image](https://user-images.githubusercontent.com/8580675/153727295-5c9b49f5-bdeb-4376-82ef-b9a52d608b1d.png)
+
+To the correct use of ChangeLog in Microsoft TEams and Discord, a Wbhook needs to be created.
+For more informations about how to create a webhook, access:
+
+Discord: https://support.discord.com/hc/en-us/articles/228383668-Usando-Webhooks
+
+Microsoft Teams: https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook
+
+Microsoft Teams ChangeLog message example:
+![image](https://user-images.githubusercontent.com/8580675/153727579-183c5ec2-f36d-4b1c-90eb-4a7d3b7d85ca.png)
+
+That’s it! Now all changes made to WorkItems will be automatically saved in the database and your team will have an automatic ChangeLog!! 🎉😍
 
 # Examples
 ### Time by State in a Sprint:
